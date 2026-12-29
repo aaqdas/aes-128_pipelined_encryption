@@ -1,6 +1,6 @@
 # ####################################################################
 
-#  Created by Genus(TM) Synthesis Solution 21.17-s066_1 on Tue Apr 29 00:34:19 EDT 2025
+#  Created by Genus(TM) Synthesis Solution 25.11-s095_1 on Thu Apr 30 06:45:02 EDT 2026
 
 # ####################################################################
 
@@ -10,7 +10,7 @@ set_units -capacitance 1fF
 set_units -time 1ps
 
 # Set the current design
-current_design Top_PipelinedCipher
+current_design AES_Top_Hardened
 
-create_clock -name "clk" -period 260.0 -waveform {0.0 130.0} [get_ports clk]
+create_clock -name "clk" -period 900.0 -waveform {0.0 450.0} [get_ports clk]
 set_clock_gating_check -setup 0.0 

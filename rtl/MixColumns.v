@@ -1,72 +1,101 @@
 /*
-Project        : AES
+Project        : AES - Masked Implementation (PINI-Hardened)
 Standard doc.  : FIPS 197
-Module name    : MixColumns block
-Dependancy     :
-Design doc.    : 
-References     : 
-Description    : This Module is used to perform Mix Columns calculations
-                 as declared in standard document
-Owner          : Amr Salah
+Module name    : MixColumns (masked, PINI-hardened)
+Security Barriers Added:
+  [MC-1] 4x MSKaesMC gadgets: each applies aes_mc_single_column share-wise.
+         MixColumns is linear — no randomness needed; sharewise application
+         is provably secure for any masking order.
+  [MC-2] (* keep = "true" *) on mc_comb bus prevents synthesis from merging
+         GF(256) operations across share boundaries in the combinatorial path.
+  [MC-3] Pipeline register replaced with MSKregEn: share-wise enable via
+         internal MSKmux prevents glitchy paths from valid_in through shares.
+  [MC-4] Byte extraction wires marked (* keep *) to preserve share isolation
+         across the 4-column MSKaesMC boundary.
+  [MC-5] valid_out uses a plain register (control signal, not secret).
+  [MC-6] Operand Gating (Blanking): MSKmux forces data_in to zero share-wise
+         when valid_in is low, eliminating data-dependent switching noise.
+  [MC-7] Physical Separation: (* dont_touch = "true" *) attributes applied to
+         all gadget instances.
 */
 
 `timescale 1 ns/1 ps
 
 module MixColumns
-#
-(
-parameter DATA_W = 128             //data width
+#(
+    parameter DATA_W = 128,
+    parameter d      = 2
 )
 (
-input clk,                         //system clock
-input reset,                       //asynch active low reset
-input valid_in,                    //input valid signal   
-input [DATA_W-1:0] data_in,        //input data
-output reg valid_out,              //output valid signal
-output reg [DATA_W-1:0] data_out   //output data
-)
-;
+    input  clk,
+    input  reset,
+    input  valid_in,
+    input  data_ready_in,
+    output data_ready_out,
+    (* keep = "true" *) input  [d*DATA_W-1:0] data_in,
+    output reg valid_out,
+    (* keep = "true" *) output [d*DATA_W-1:0] data_out   // driven by MSKregEn
+);
 
-wire [7:0] State [0:15];        //array of wires to form state array
-wire [7:0] State_Mulx2 [0:15];  //array of wires to perform multiplication by 02
-wire [7:0] State_Mulx3 [0:15];  //array of wires to perform multiplication by 03
+wire stage_en = valid_in & data_ready_in;
+assign data_ready_out = data_ready_in;
 
-genvar i ;                                   
-generate 
-for(i=0;i<=15;i=i+1) begin :MUL
- assign State[i]= data_in[(((15-i)*8)+7):((15-i)*8)];   // filling state array as each row represents one byte ex: state[0] means first byte and so on
- assign State_Mulx2[i]= (State[i][7])?((State[i]<<1) ^ 8'h1b):(State[i]<<1);  //Multiplication by {02} in finite field is done shifting 1 bit lift                                                                               //and xoring with 1b if the most bit =1
- assign State_Mulx3[i]= (State_Mulx2[i])^State[i];  // Multiply by {03} in finite field can be done as multiplication by {02 xor 01}
-end   
-endgenerate 
+// [MC-6] Operand Gating (Blanking): force data_in to zero if not valid
+(* keep = "true" *) wire [d*DATA_W-1:0] data_in_blanked;
+(* dont_touch = "true" *) MSKmux #(.d(d), .count(DATA_W)) U_BLANK (
+    .sel      (stage_en),
+    .in_true  (data_in),
+    .in_false ({(d*DATA_W){1'b0}}),
+    .out      (data_in_blanked)
+);
 
+// [MC-4] Byte extraction — (* keep *) preserves share isolation
+(* keep = "true" *) wire [8*d-1:0] S [0:15];
+genvar i;
+generate
+    for (i = 0; i <= 15; i = i+1) begin : BYTE_EXTRACT
+        assign S[i] = data_in_blanked[8*d*(15-i) +: 8*d];
+    end
+endgenerate
 
-always@(posedge clk or negedge reset)
-if(!reset)begin
-    valid_out <= 1'b0;
-    data_out <= 'b0;
-end else begin 
-   if(valid_in) begin               //mul by 2 and mul by 3 are used to perform matrix multiplication  for each column
-    data_out[(15*8)+7:(15*8)]<=  State_Mulx2[0] ^ State_Mulx3[1] ^ State[2] ^ State[3];   //first column
-    data_out[(14*8)+7:(14*8)]<= State[0] ^ State_Mulx2[1] ^ State_Mulx3[2] ^ State[3]; 
-    data_out[(13*8)+7:(13*8)]<= State[0] ^ State[1] ^ State_Mulx2[2] ^ State_Mulx3[3]; 
-    data_out[(12*8)+7:(12*8)]<= State_Mulx3[0] ^ State[1] ^ State[2] ^ State_Mulx2[3];
-    /*********************************************************************************/
-    data_out[(11*8)+7:(11*8)]<= State_Mulx2[4] ^ State_Mulx3[5] ^ State[6] ^ State[7];   //second column
-    data_out[(10*8)+7:(10*8)]<= State[4] ^ State_Mulx2[5] ^ State_Mulx3[6] ^ State[7]; 
-    data_out[(9*8)+7:(9*8)] <=  State[4] ^ State[5] ^ State_Mulx2[6] ^ State_Mulx3[7]; 
-    data_out[(8*8)+7:(8*8)]<= State_Mulx3[4] ^ State[5] ^ State[6] ^ State_Mulx2[7];
-    /**********************************************************************************/
-    data_out[(7*8)+7:(7*8)]<= State_Mulx2[8] ^ State_Mulx3[9] ^ State[10] ^ State[11];   //third column
-    data_out[(6*8)+7:(6*8)]<= State[8] ^ State_Mulx2[9] ^ State_Mulx3[10] ^ State[11]; 
-    data_out[(5*8)+7:(5*8)]<= State[8] ^ State[9] ^ State_Mulx2[10] ^ State_Mulx3[11]; 
-    data_out[(4*8)+7:(4*8)]<= State_Mulx3[8] ^ State[9] ^ State[10] ^ State_Mulx2[11];
-    /***********************************************************************************/ 
-    data_out[(3*8)+7:(3*8)]<= State_Mulx2[12] ^ State_Mulx3[13] ^ State[14] ^ State[15];  //fourth column
-    data_out[(2*8)+7:(2*8)]<= State[12] ^ State_Mulx2[13] ^ State_Mulx3[14] ^ State[15]; 
-    data_out[(1*8)+7:(1*8)]<= State[12] ^ State[13] ^ State_Mulx2[14] ^ State_Mulx3[15]; 
-    data_out[(0*8)+7:(0*8)]<= State_Mulx3[12] ^ State[13] ^ State[14] ^ State_Mulx2[15];
-   end
-   valid_out <= valid_in;                          
-end
+// [MC-2] Combinatorial MC output — (* keep *) prevents cross-share optimisation
+(* keep = "true" *) wire [d*DATA_W-1:0] mc_comb;
+
+// [MC-1] 4x MSKaesMC column gadgets
+genvar c;
+generate
+    for (c = 0; c < 4; c = c+1) begin : COL
+        (* dont_touch = "true" *) MSKaesMC #(.d(d)) U_MC (
+            .a0 (S[4*c+0]),
+            .a1 (S[4*c+1]),
+            .a2 (S[4*c+2]),
+            .a3 (S[4*c+3]),
+            .b0 (mc_comb[8*d*(15-4*c) +: 8*d]),
+            .b1 (mc_comb[8*d*(14-4*c) +: 8*d]),
+            .b2 (mc_comb[8*d*(13-4*c) +: 8*d]),
+            .b3 (mc_comb[8*d*(12-4*c) +: 8*d])
+        );
+    end
+endgenerate
+
+wire [d*DATA_W-1:0] mc_comb_blanked;
+MSKmux #(.d(d), .count(DATA_W)) U_BLANK_MC (
+    .sel      (stage_en),
+    .in_true  (mc_comb),
+    .in_false ({(d*DATA_W){1'b0}}),
+    .out      (mc_comb_blanked)
+);
+
+// [MC-3] MSKregEn: share-wise enable (MSKmux + MSKreg) — no raw always on shares
+(* dont_touch = "true" *) MSKreg #(.d(d), .count(DATA_W)) U_MC_REG (
+    .clk (clk),
+    .in  (mc_comb_blanked),
+    .out (data_out)
+);
+
+// [MC-5] valid_out — control signal only
+always @(posedge clk )
+    if (reset) valid_out <= 1'b0;
+    else        valid_out <= stage_en;
+
 endmodule

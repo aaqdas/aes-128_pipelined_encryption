@@ -1,0 +1,51 @@
+
+
+Working Directory = /home/min/a/aaqdas/Documents/test/aes-128_pipelined_encryption/cadence/synthesis
+QoS Summary for AES_Top_Hardened
+================================================================================
+Metric                          generic         map             final          
+================================================================================
+Slack (ps):                      -106              -7               0
+  R2R (ps):                      -106              -7               0
+  I2R (ps):                  no_value        no_value        no_value
+  R2O (ps):                  no_value        no_value        no_value
+  I2O (ps):                  no_value        no_value        no_value
+  CG  (ps):                  no_value        no_value        no_value
+TNS (ps):                    -174,494          -4,408               0
+  R2R (ps):                  -174,494          -4,408               0
+  I2R (ps):                  no_value        no_value        no_value
+  R2O (ps):                  no_value        no_value        no_value
+  I2O (ps):                  no_value        no_value        no_value
+  CG  (ps):                  no_value        no_value        no_value
+Failing Paths:                  2,984           1,211               0
+Cell Area:                     50,495          63,543          62,389
+Total Cell Area:               50,495          63,543          62,389
+Leaf Instances:               373,245         417,735         397,350
+Total Instances:              373,245         417,735         397,350
+Utilization (%):                 0.00            0.00            0.00
+Tot. Net Length (um):        no_value        no_value        no_value
+Avg. Net Length (um):        no_value        no_value        no_value
+Route Overflow H (%):        no_value        no_value        no_value
+Route Overflow V (%):        no_value        no_value        no_value
+MBCI(%) (bits/gate) :            0.00            0.00            0.00
+Norm Cong Hotspot Area:
+  Max Cong:                  no_value        no_value        no_value
+  Tot Cong:                  no_value        no_value        no_value
+================================================================================
+CPU  Runtime (h:m:s):        13:10:42        03:35:45        00:18:31
+Real Runtime (h:m:s):        11:27:46        03:01:30        00:11:07
+CPU  Elapsed (h:m:s):        13:11:22        16:47:00        17:05:33
+Real Elapsed (h:m:s):        11:28:02        14:29:31        14:40:38
+Memory (MB):                  4926.76         4904.67         4915.60
+================================================================================
+================================================================================
+Flow Settings:
+================================================================================
+Total Runtime (h:m:s): 14:41:08
+Total Memory (MB):     4923.60
+Executable Version:    25.11-s095_1
+================================================================================
+Total Cell Area =  Cell Area + Physical Cell Area
+Total Instances =  Leaf Instances + Physical Instances
+
+

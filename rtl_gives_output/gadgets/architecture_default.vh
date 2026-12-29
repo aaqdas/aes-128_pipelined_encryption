@@ -1,0 +1,2 @@
+`define DEFAULTSHARES 2
+`define AES256_NR 14

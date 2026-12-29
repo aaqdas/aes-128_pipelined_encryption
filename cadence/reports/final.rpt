@@ -1,27 +1,27 @@
 
 
-Working Directory = /home/min/a/aaqdas/Documents/aes_build/aes-128_pipelined_encryption/cadence/synthesis
-QoS Summary for Top_PipelinedMultiCipher
+Working Directory = /home/min/a/aaqdas/Documents/test/aes-128_pipelined_encryption/cadence/synthesis
+QoS Summary for AES_Top_Hardened
 ================================================================================
 Metric                          generic         map             final          
 ================================================================================
-Slack (ps):                   -66,841         -66,842         -67,042
-  R2R (ps):                   -66,841         -66,842         -67,042
+Slack (ps):                      -106              -7               0
+  R2R (ps):                      -106              -7               0
   I2R (ps):                  no_value        no_value        no_value
   R2O (ps):                  no_value        no_value        no_value
   I2O (ps):                  no_value        no_value        no_value
   CG  (ps):                  no_value        no_value        no_value
-TNS (ps):                -705,838,848    -705,737,509    -707,114,352
-  R2R (ps):                  no_value        no_value        no_value
+TNS (ps):                    -174,494          -4,831               0
+  R2R (ps):                  -174,494          -4,831               0
   I2R (ps):                  no_value        no_value        no_value
   R2O (ps):                  no_value        no_value        no_value
   I2O (ps):                  no_value        no_value        no_value
   CG  (ps):                  no_value        no_value        no_value
-Failing Paths:                 10,560          10,560          10,560
-Cell Area:                    328,869         373,592         372,212
-Total Cell Area:              328,869         373,592         372,212
-Leaf Instances:               232,905         223,590         242,330
-Total Instances:              232,905         223,590         242,330
+Failing Paths:                  2,984           1,237               0
+Cell Area:                     48,094          61,328          60,198
+Total Cell Area:               48,094          61,328          60,198
+Leaf Instances:               360,462         404,988         384,713
+Total Instances:              360,462         404,988         384,713
 Utilization (%):                 0.00            0.00            0.00
 Tot. Net Length (um):        no_value        no_value        no_value
 Avg. Net Length (um):        no_value        no_value        no_value
@@ -32,18 +32,18 @@ Norm Cong Hotspot Area:
   Max Cong:                  no_value        no_value        no_value
   Tot Cong:                  no_value        no_value        no_value
 ================================================================================
-CPU  Runtime (h:m:s):        00:17:54        00:23:01        00:24:17
-Real Runtime (h:m:s):        00:14:35        00:11:56        00:14:27
-CPU  Elapsed (h:m:s):        00:18:17        00:41:15        01:05:36
-Real Elapsed (h:m:s):        00:14:45        00:26:40        00:41:10
-Memory (MB):                  2680.06         3447.37         3440.63
+CPU  Runtime (h:m:s):        13:05:20        03:23:22        00:18:46
+Real Runtime (h:m:s):        11:29:00        02:50:47        00:10:53
+CPU  Elapsed (h:m:s):        13:05:51        16:29:19        16:47:59
+Real Elapsed (h:m:s):        11:29:14        14:20:02        14:30:55
+Memory (MB):                  4472.89         4448.81         4521.96
 ================================================================================
 ================================================================================
 Flow Settings:
 ================================================================================
-Total Runtime (h:m:s): 00:41:35
-Total Memory (MB):     3448.64
-Executable Version:    21.17-s066_1
+Total Runtime (h:m:s): 14:31:27
+Total Memory (MB):     4529.97
+Executable Version:    25.11-s095_1
 ================================================================================
 Total Cell Area =  Cell Area + Physical Cell Area
 Total Instances =  Leaf Instances + Physical Instances

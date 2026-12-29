@@ -1,0 +1,33 @@
+--pragma protect begin_protected
+--pragma protect encrypt_agent="NCPROTECT"
+--pragma protect encrypt_agent_info="Encrypted using API"
+--pragma protect key_keyowner=Cadence Design Systems.
+--pragma protect key_keyname=prv(CDS_RSA_KEY_VER_2)
+--pragma protect key_method=RSA
+--pragma protect key_block
+A0gCjGH+ua72qVSBPEje/99CavrjP/I4Nk1+asx+hLpgMGHbhIsTEEacqhRakZXE
+Y4ufmBiZ/kZNsXWaBJiIYRxk96nO8RBHnFG+SAS5SbJsG/hSpJLe7iQQ58F/ANiJ
+TmenqOw1pNgz/R5444EHxf57GUNboMI/7KZDV+LXEcAl+hdosHvlzF8eGYqJaGUy
+S8/36p6IoDhcizMgZP8w1nqjz0dz4R0CSvNd8/7flAN7ZPWpHYhi6YIEpceL/2R4
+x8BF2SQYP6MIrov+ICFkuTU1bmrLVyvQtnmIYlDFSBTeS9XcqWQFowtUUKEW2sG1
+0+8B+U7cBJ0VOMMPcS7M9w==
+--pragma protect end_key_block
+--pragma protect digest_block
+BG5ba8JTCT0pOaDziAQwHTfDAUQ=
+--pragma protect end_digest_block
+--pragma protect data_block
+2H/CmwvY5F0ogLjPl7rgdAHme+tiimxqptFQxxEoBIkFbxsYKh+GtlyUv7bAaat7
+38fIuY+Z89BB+jVVYSE1bsguRkIbZsr070wwesQZbgnQ1FHuGy9plwGSaJd2GzWc
+JeLvkV14tCNBr3qpLIgfe0MaZNDk2dj9iFKnsLEWne92HVdgoc8nV6oWI0HHvCpA
+KyRUOXXvtwKQYL9vckDmMECo+HiYsUQDBw226+jkMCdhXqLNu62Qqj8rVD38qWIu
+LRGA5HPP78gF9PCITOh2UHAm0cWCc95b24vLGiAcuRQHK3aNcAJW4xvKQlD/5PIL
+7xrQwinTt7JRbRLM7fhaom1H7BzqJ9FzVaIwkD+N7oXOxcO6+cjMJnD72M7cHaOz
+XQJn2P8CvClxK3fn8ShxNm7nDo0WynnouTaeq3e3dqkkL8n1xsYqH0qbPVl/O6MB
+Yp2mbWDmijYh1jWX19NQGwi3NogBXpOBIW2xGbZlLS4pZIlh3gyOWQ8GsEMIrmrF
+Ct08/h4ivXe4klJkXPdIJ/pffBc7GYoVHOg6uE54Qm0SsAIIgAx/KFWCGWtYVAFc
+--pragma protect end_data_block
+--pragma protect digest_block
+p4PhDijMjHbAPoAPcb1PAaeerpc=
+--pragma protect end_digest_block
+--pragma protect end_protected
+

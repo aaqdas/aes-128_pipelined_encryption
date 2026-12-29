@@ -1,0 +1,690 @@
+# SimVision Command Script (Wed Apr 29 04:25:41 PM EDT 2026)
+#
+# Version 23.03.s004
+#
+# You can restore this configuration with:
+#
+#      xrun -R -input ./restore.tcl -input restore.tcl
+#
+
+
+#
+# Preferences
+#
+preferences set toolbar-Standard-WatchWindow {
+  usual
+  shown 0
+}
+preferences set toolbar-SimControl-WatchList {
+  usual
+  position -row 1 -pos 2
+}
+preferences set toolbar-txe_waveform_navigate-WaveWindow {
+  usual
+  shown 1
+  position -row 3
+}
+preferences set plugin-enable-svdatabrowser-new 1
+preferences set toolbar-Windows-WatchWindow {
+  usual
+  shown 0
+}
+preferences set toolbar-txe_waveform_toggle-WaveWindow {
+  usual
+  position -pos 1
+}
+preferences set plugin-enable-groupscope 0
+preferences set toolbar-txe_waveform_view-WaveWindow {
+  usual
+  shown 1
+  position -row 3
+}
+preferences set plugin-enable-interleaveandcompare 0
+preferences set plugin-enable-waveformfrequencyplot 0
+preferences set toolbar-SimControl-WatchWindow {
+  usual
+  shown 0
+}
+preferences set toolbar-Windows-WaveWindow {
+  usual
+  position -pos 2
+}
+preferences set toolbar-Windows-WatchList {
+  usual
+  position -pos 2
+}
+preferences set toolbar-TimeSearch-WatchWindow {
+  usual
+  shown 0
+}
+preferences set toolbar-txe_waveform_view-WaveWindow {
+  usual
+  shown 1
+}
+preferences set toolbar-SimControl-WatchList {
+  usual
+  position -row 1 -pos 2 -anchor e
+}
+preferences set toolbar-txe_waveform_navigate-WaveWindow {
+  usual
+  shown 1
+}
+
+#
+# Simulator
+#
+database require simulator -hints {
+	simulator "xrun -gui -R -input ./restore.tcl -input restore.tcl"
+}
+#
+# Groups
+#
+catch {group new -name KSU -overlay 0}
+catch {group new -name PRNG -overlay 0}
+catch {group new -name {Group 3} -overlay 0}
+catch {group new -name AESCORE -overlay 0}
+catch {group new -name DUT -overlay 0}
+catch {group new -name Arbiter -overlay 0}
+catch {group new -name KEXP -overlay 0}
+catch {group new -name ARK_R0 -overlay 0}
+catch {group new -name ROUND0 -overlay 0}
+catch {group new -name ROUND1 -overlay 0}
+catch {group new -name ROUND8 -overlay 0}
+catch {group new -name RKGEN0 -overlay 0}
+catch {group new -name RKGEN1 -overlay 0}
+catch {group new -name SubFinal -overlay 0}
+catch {group new -name KeyFinal -overlay 0}
+catch {group new -name ShFinal -overlay 0}
+catch {group new -name RKGEN_1 -overlay 0}
+group using KSU
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.state[3:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.start_fetch_procedure}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.aes_busy}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.aes_mode_192}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.aes_mode_256}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.aes_mode_inverse}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.busy}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.data_in[31:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.data_in_ready}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.data_in_valid}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.key_size_cfg[1:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.last_key_computation_required}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.mode_inverse}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.rnd_rfrsh_in[15:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.rnd_rfrsh_in_valid}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.rst}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.sh_data_out[511:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.sh_last_key_col[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_KEY_HOLDER.sh_last_key_col_pre_valid}]} ]
+group using PRNG
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_PRNG.seed[79:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_PRNG.busy}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_PRNG.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_PRNG.out_ready}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_PRNG.out_valid}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_PRNG.rst}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_PRNG.start_reseed}]} ]
+group using {Group 3}
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group using AESCORE
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.key_rnd_bus2w[319:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.cipher_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.cipher_text[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.cipherkey_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.data_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.plain_text[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.key_rnd_bus0w[319:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.key_rnd_bus1w[159:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.key_rnd_bus3w[639:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.sub_rnd_bus0w[1279:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.sub_rnd_bus1w[639:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.sub_rnd_bus2w[1279:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.sub_rnd_bus3w[2559:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.valid_out}]} ]
+group using DUT
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.prng_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.prng_seed[79:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.prng_ready_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.plain_text_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.plain_text_ready_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.plain_text[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.key_loaded}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.key_in_valid}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.key_in_ready}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.key_in[31:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.cipher_text_valid_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.cipher_text_ready_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.cipher_text[255:0]}]} ]
+group using Arbiter
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.aes_in_ready}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.KSU_busy}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.KSU_in_ready}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.KSU_last_key_computation_required}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.KSU_start_fetch_procedure}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.KSU_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.aes_busy}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.aes_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.in_data_ready}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.in_data_valid}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.in_key_ready}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.in_key_valid}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.in_seed_ready}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.in_seed_valid}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.prng_busy}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.prng_seeded}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.prng_start_reseed}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_ARBITER.rst}]} ]
+group using KEXP
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.DATA_W}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.KEY_L}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.NO_ROUNDS}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RCON[0:9]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKG_RND0}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKG_RND1}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKG_RND2}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKG_RND3}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.W[2559:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.W_array[0:9]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.keygen_valid_out[9:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.cipher_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.d}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.rnd_bus0w[319:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.rnd_bus1w[159:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.rnd_bus2w[319:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.rnd_bus3w[639:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.valid_out[9:0]}]} ] \
+    RKGEN0 \
+    RKGEN_1
+group using ARK_R0
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.d}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.DATA_W}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.data_in[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.data_in_blanked[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.data_out[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.data_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.en}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.key_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.round_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.round_key_blanked[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.valid_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U0_ARK.xor_comb[255:0]}]} ]
+group using ROUND0
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.data2_sub2shift_debug[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.data2_shift2mix_debug[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.DATA_W}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.LAST_ROUND}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.d}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.data_in[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.data2_mix2key_debug[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.data_mix2key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.data_out[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.valid_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.round_key_delayed[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.key_valid_pipe[5:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.round_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.data_ready_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.data_ready_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.data_shift2mix[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.data_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.key_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.ready_mix2key}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.ready_shift2mix}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.ready_sub2shift}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.sub_rnd_bus0w[127:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.sub_rnd_bus1w[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.sub_rnd_bus2w[127:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.sub_rnd_bus3w[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.valid_mix2key}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.valid_shift2mix}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.valid_sub2shift}]} ]
+group using ROUND1
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.DATA_W}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.LAST_ROUND}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.data_ready_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.data_ready_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.d}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.data_in[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.data_mix2key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.data_out[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.data_shift2mix[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.data_sub2shift[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.data_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.key_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.round_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.valid_round_data[9:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.sub_rnd_bus0w[127:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.sub_rnd_bus1w[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.sub_rnd_bus2w[127:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.sub_rnd_bus3w[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.valid_mix2key}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.valid_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.valid_shift2mix}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[1].U_ROUND.valid_sub2shift}]} ]
+group using ROUND8
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.DATA_W}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.LAST_ROUND}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.d}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.data_in[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.data_mix2key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.data_out[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.data_ready_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.data_ready_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.data_shift2mix[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.data_sub2shift[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.data_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.key_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.ready_mix2key}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.ready_shift2mix}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.ready_sub2shift}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.round_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.sub_rnd_bus0w[127:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.sub_rnd_bus1w[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.sub_rnd_bus2w[127:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.sub_rnd_bus3w[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.valid_mix2key}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.valid_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.valid_shift2mix}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[8].U_ROUND.valid_sub2shift}]} ]
+group using RKGEN0
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.new_W3[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.new_W2[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.new_W1[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.new_W0_reg[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.temp_round_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.round_key_delayed_w[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.subbytes_valid_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.valid_round_key}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.RCON_Word[31:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.rnd_bus0w[31:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.rnd_bus1w[15:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.rnd_bus2w[31:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.rnd_bus3w[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.round_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.RKGEN_U0.valid_out}]} ]
+group using RKGEN1
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.RCON_Word[31:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.rnd_bus0w[31:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.rnd_bus1w[15:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.rnd_bus2w[31:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.rnd_bus3w[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.round_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.valid_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W0_reg[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W1[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W2[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W3[63:0]}]} ]
+group using SubFinal
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.valid_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.stage_en}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.rnd_bus3w[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.rnd_bus2w[127:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.rnd_bus1w[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.rnd_bus0w[127:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.data_ready_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.data_ready_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.data_out[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.data_in_mux[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.data_in_blanked[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.data_in[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.d}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.RND3}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.RND2}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.RND1}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.RND0}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.NO_BYTES}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SUB_FINAL.DATA_W}]} ]
+group using KeyFinal
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.xor_comb[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.DATA_W}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.d}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.data_in[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.data_in_blanked[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.data_out[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.data_ready_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.data_ready_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.data_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.en}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.key_valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.round_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.round_key_blanked[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.stage_en}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.valid_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEY_FINAL.xor_comb_blanked[255:0]}]} ]
+group using ShFinal
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.DATA_W}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.State[0:15]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.d}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.data_in[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.data_in_blanked[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.data_out[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.data_ready_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.data_ready_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.shift_comb[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.shift_comb_blanked[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.stage_en}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_SH_FINAL.valid_out}]} ]
+group using RKGEN_1
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W0_reg[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.KEY_L}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.Key_FirstStage[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.Key_FirstStage_blanked[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.Key_FirstStage_debug[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.Key_FirstStage_in_blanked[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.Key_RotWord[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.Key_RotWord_debug[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.Key_SecondStage_D5[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.Key_SecondStage_D6[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.RCON_Word[31:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.RND0}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.RND1}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.RND2}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.RND3}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.W3_shbus[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.WORD}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.clk}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.valid_in}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.round_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.valid_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.d}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.ksd[0:5]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W0[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W0_reg_debug[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W1[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W1_debug[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W2[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W2_debug[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W3[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.new_W3_debug[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.temp_word[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.temp_word_debug[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.Key_SubBytes_debug[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.Key_SubBytes[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.rcon_shbus[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.reset}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.rnd_bus0w[31:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.rnd_bus1w[15:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.rnd_bus2w[31:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.rnd_bus3w[63:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.round_key_delayed_w[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.round_key_delayed_w_blanked[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.subbytes_valid_out}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.temp_round_key[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.temp_round_key_blanked[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.valid_FirstStage}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.valid_out_r}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.valid_round_key}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.valid_sb_pipe[5:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.valid_xor_chain}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.zero_gate_bus[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.zero_key_bus[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.zero_out_bus[255:0]}]} ] \
+    [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.U_KEYEXP.ROUND_KEY_GEN[1].RKGEN_U.zero_rkey_bus[255:0]}]} ]
+
+#
+# Mnemonic Maps
+#
+mmap new  -reuse -name {Boolean as Logic} -radix %b -contents {{%c=FALSE -edgepriority 1 -shape low}
+{%c=TRUE -edgepriority 1 -shape high}}
+mmap new  -reuse -name {Example Map} -radix %x -contents {{%b=11???? -bgcolor orange -label REG:%x -linecolor yellow -shape bus}
+{%x=1F -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=2C -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=* -label %x -linecolor gray -shape bus}}
+
+#
+# Design Browser windows
+#
+if {[catch {window new WatchList -name "Design Browser 1" -geometry 2514x1297+0+27}] != ""} {
+    window geometry "Design Browser 1" 2514x1297+0+27
+}
+window target "Design Browser 1" on
+browser using {Design Browser 1}
+browser set -scope [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND}]} ]
+browser set \
+    -showassertions 0 \
+    -showfibers 0 \
+    -signalsort name
+browser yview see [subst  {simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND}]} ]
+browser timecontrol set -lock 0
+
+#
+# Waveform windows
+#
+if {[catch {window new WaveWindow -name "Waveform 1" -geometry 2514x1297+0+27}] != ""} {
+    window geometry "Waveform 1" 2514x1297+0+27
+}
+window target "Waveform 1" on
+waveform using {Waveform 1}
+waveform sidebar visibility none
+waveform set \
+    -primarycursor TimeA \
+    -signalnames name \
+    -signalwidth 276 \
+    -units ps \
+    -valuewidth 302
+waveform baseline set -time 0
+
+
+set groupId0 [waveform add -groups DUT]
+
+
+set groupId0 [waveform add -groups Arbiter]
+waveform hierarchy collapse $groupId0
+
+
+set groupId0 [waveform add -groups KSU]
+waveform hierarchy collapse $groupId0
+
+
+set groupId0 [waveform add -groups PRNG]
+waveform hierarchy collapse $groupId0
+
+
+set groupId0 [waveform add -groups AESCORE]
+
+
+set groupId0 [waveform add -groups KEXP]
+
+set groupId1 [waveform find -name RKGEN0]
+waveform hierarchy collapse $groupId1
+
+
+set groupId1 [waveform find -name RKGEN_1]
+waveform hierarchy collapse $groupId1
+
+
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.key_valid_latched[9:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.valid_round_data[9:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.valid_delay_chain[8:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.ROUND[0].U_ROUND.data_sub2shift[255:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.data_round[0:9]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.dbg_ark0_key_shares[255:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.dbg_ark0_state_shares[255:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.dbg_final_key_shares[255:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.dbg_final_state_shares[255:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.dbg_round_key_shares[0:8]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.dbg_round_state_shares[0:8]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{simulator::[format {AES_top_hardened_tb.dut.U_AES_CORE.dbg_round_idx}]}
+	} ]]
+
+set groupId0 [waveform add -groups ARK_R0]
+waveform hierarchy collapse $groupId0
+
+
+set groupId0 [waveform add -groups ROUND0]
+
+
+set groupId0 [waveform add -groups ROUND1]
+
+
+set groupId0 [waveform add -groups ROUND8]
+waveform hierarchy collapse $groupId0
+
+
+set groupId0 [waveform add -groups SubFinal]
+waveform hierarchy collapse $groupId0
+
+
+set groupId0 [waveform add -groups KeyFinal]
+waveform hierarchy collapse $groupId0
+
+
+set groupId0 [waveform add -groups ShFinal]
+waveform hierarchy collapse $groupId0
+
+
+waveform xview limits 519200ps 699080ps
+
+#
+# Waveform Window Links
+#
+
+#
+# Console windows
+#
+console set -windowname Console
+window geometry Console 2514x1297+0+27
+
+#
+# Layout selection
+#
+
